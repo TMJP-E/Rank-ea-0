@@ -10,8 +10,50 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Factory responsible for creating tuples using the property descriptors
+ * defined by a dynamic table schema.
+ *
+ * <p>
+ * The factory initializes each tuple with a property for every supplied
+ * descriptor, using explicitly provided values when available or the
+ * descriptor's default value otherwise.
+ * </p>
+ *
+ * <p>
+ * It also ensures that supplied values reference valid descriptors and
+ * delegates property value validation to the corresponding domain objects.
+ * </p>
+ */
 public class TupleFactory {
 
+    /**
+     * Creates a tuple with the specified name, rank, property descriptors,
+     * and supplied property values.
+     *
+     * <p>
+     * Every descriptor produces a property in the resulting tuple. If a
+     * value is not explicitly supplied, the descriptor's default value is used.
+     * Property validation is performed during initialization.
+     * </p>
+     *
+     * @param name           the name of the tuple
+     * @param rank           the rank of the tuple, between 0 and 9 inclusive
+     * @param descriptors    the collection of property descriptors defining
+     *                       the tuple's properties
+     * @param suppliedValues a map associating descriptor identifiers with
+     *                       their explicitly supplied values
+     * @return the newly created tuple containing the initialized properties
+     * @throws NullPointerException     if the descriptor collection, supplied
+     *                                  values,
+     *                                  or any descriptor is null
+     * @throws IllegalArgumentException if the descriptor collection contains
+     *                                  duplicate identifiers, a supplied value
+     *                                  references a descriptor
+     *                                  outside the collection, or a property value
+     *                                  violates its
+     *                                  descriptor's validation rules
+     */
     public Tuple create(
             String name,
             int rank,

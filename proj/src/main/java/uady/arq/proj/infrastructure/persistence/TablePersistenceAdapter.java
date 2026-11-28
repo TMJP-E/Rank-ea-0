@@ -18,6 +18,21 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Implements the application-level table repository using Spring Data JPA.
+ *
+ * <p>
+ * The adapter coordinates persistence operations for the table aggregate,
+ * including its property descriptors, tuples, and property values.
+ * It uses {@link TableMapper} to convert between domain objects and
+ * persistence entities.
+ * </p>
+ *
+ * <p>
+ * The adapter ensures that only one table exists in the database and
+ * reconstructs or persists the aggregate as a consistent unit.
+ * </p>
+ */
 @Repository
 public class TablePersistenceAdapter implements TableRepository {
 
@@ -27,6 +42,16 @@ public class TablePersistenceAdapter implements TableRepository {
     private final PropertyValueEntityJpaRepository valueRepository;
     private final TableMapper mapper;
 
+    /**
+     * Creates a persistence adapter with the required repositories and mapper.
+     *
+     * @param tableRepository      repository for table entities
+     * @param descriptorRepository repository for property descriptor entities
+     * @param tupleRepository      repository for tuple entities
+     * @param valueRepository      repository for property value entities
+     * @param mapper               mapper for converting between domain objects
+     *                             and persistence entities
+     */
     public TablePersistenceAdapter(
             TableEntityJpaRepository tableRepository,
             PropertyDescriptorEntityJpaRepository descriptorRepository,
@@ -41,6 +66,19 @@ public class TablePersistenceAdapter implements TableRepository {
         this.mapper = mapper;
     }
 
+    /**
+     * Retrieves and reconstructs the table aggregate from the database.
+     *
+     * <p>
+     * The method retrieves the table entity and all associated property
+     * descriptors, tuples, and property values. These entities are then
+     * converted into a domain {@link Table} using the mapper.
+     * </p>
+     *
+     * @return an {@link Optional} containing the reconstructed table if one
+     *         exists, or an empty optional if the database contains no table
+     * @throws IllegalStateException if the database contains more than one table
+     */
     @Override
     @Transactional(readOnly = true)
     public Optional<Table> find() {
@@ -69,6 +107,32 @@ public class TablePersistenceAdapter implements TableRepository {
                 values));
     }
 
+    /**
+     * Persists the table aggregate and its associated entities.
+     *
+     * <p>
+     * Before saving, the method verifies that no other table exists in the
+     * database. It then saves the table entity and replaces its existing
+     * property values, tuples, and property descriptors with the current
+     * aggregate state.
+     * </p>
+     *
+     * <p>
+     * Existing entities are deleted in dependency order, with explicit
+     * flush operations to ensure that deletions are executed before
+     * the corresponding entities are recreated.
+     * </p>
+     *
+     * <p>
+     * The updated descriptors and tuples are persisted before their
+     * associated property values are created and saved.
+     * </p>
+     *
+     * @param table the domain table aggregate to persist
+     * @throws IllegalStateException if the database contains more than one
+     *                               table or another table with a different
+     *                               identifier already exists
+     */
     @Override
     @Transactional
     public void save(Table table) {
