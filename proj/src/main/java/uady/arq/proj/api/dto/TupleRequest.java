@@ -18,7 +18,7 @@ import java.util.UUID;
  *               identifiers
  */
 public record TupleRequest(
-                String name,
-                int rank,
-                Map<UUID, Object> values) {
+        String name,
+        int rank,
+        Map<UUID, Object> values) {
 }

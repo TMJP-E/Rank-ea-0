@@ -18,8 +18,8 @@ import uady.arq.proj.domain.property.ValueType;
  * @param defaultValue the default value assigned when the property is omitted
  */
 public record PropertyDescriptorRequest(
-                String name,
-                ValueType valueType,
-                boolean required,
-                Object defaultValue) {
+        String name,
+        ValueType valueType,
+        boolean required,
+        Object defaultValue) {
 }

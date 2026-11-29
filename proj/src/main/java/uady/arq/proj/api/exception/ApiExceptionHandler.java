@@ -1,8 +1,6 @@
 
 package uady.arq.proj.api.exception;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -79,15 +77,8 @@ public class ApiExceptionHandler {
         return error(HttpStatus.BAD_REQUEST, "La solicitud contiene datos inválidos.");
     }
 
-    private static final Logger logger = LoggerFactory.getLogger(ApiExceptionHandler.class);
-
     /**
      * Handles unexpected exceptions that are not covered by other handlers.
-     *
-     * <p>
-     * The exception is logged with its stack trace, while the response
-     * provides a generic message without exposing internal server details.
-     * </p>
      *
      * @param exception the unexpected exception
      * @return a {@link ResponseEntity} with HTTP 500 INTERNAL SERVER ERROR
@@ -96,7 +87,6 @@ public class ApiExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> handleUnexpected(
             Exception exception) {
-        logger.error("Error interno al procesar la solicitud", exception);
         return error(
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 "Ocurrió un error interno del servidor.");

@@ -1,0 +1,127 @@
+// Crear propiedad
+@startuml
+title Crear propiedad
+
+actor Usuario
+participant "Componente de tabla" as Tabla
+participant "Componente de datos" as Datos
+
+Usuario -> Tabla: Solicitar creación de propiedad
+Tabla -> Tabla: Validar propiedad
+Tabla -> Datos: Guardar cambios del agregado
+Datos --> Tabla: Confirmar guardado
+Tabla --> Usuario: Confirmar creación
+@enduml
+
+// Consultar propiedades
+@startuml
+title Consultar propiedades
+
+actor Usuario
+participant "Componente de tabla" as Tabla
+participant "Componente de datos" as Datos
+
+Usuario -> Tabla: Solicitar propiedades
+Tabla -> Datos: Consultar propiedades
+Datos --> Tabla: Devolver propiedades
+Tabla --> Usuario: Mostrar propiedades
+@enduml
+
+// Modificar propiedad
+@startuml
+title Modificar propiedad
+
+actor Usuario
+participant "Componente de tabla" as Tabla
+participant "Componente de datos" as Datos
+
+Usuario -> Tabla: Solicitar modificación de propiedad
+Tabla -> Datos: Consultar propiedad
+Datos --> Tabla: Devolver propiedad
+Tabla -> Tabla: Validar y modificar propiedad
+Tabla -> Datos: Guardar cambios del agregado
+Datos --> Tabla: Confirmar guardado
+Tabla --> Usuario: Confirmar modificación
+@enduml
+
+// Eliminar propiedad
+@startuml
+title Eliminar propiedad
+
+actor Usuario
+participant "Componente de tabla" as Tabla
+participant "Componente de datos" as Datos
+
+Usuario -> Tabla: Solicitar eliminación de propiedad
+Tabla -> Datos: Consultar agregado
+Datos --> Tabla: Devolver agregado
+Tabla -> Tabla: Eliminar propiedad de la estructura y los registros
+Tabla -> Datos: Guardar cambios del agregado
+Datos --> Tabla: Confirmar guardado
+Tabla --> Usuario: Confirmar eliminación
+@enduml
+
+// Crear registro
+@startuml
+title Crear registro
+
+actor Usuario
+participant "Componente de tabla" as Tabla
+participant "Componente de datos" as Datos
+
+Usuario -> Tabla: Solicitar creación de registro
+Tabla -> Datos: Consultar propiedades definidas
+Datos --> Tabla: Devolver propiedades
+Tabla -> Tabla: Validar datos y crear registro
+Tabla -> Datos: Guardar cambios del agregado
+Datos --> Tabla: Confirmar guardado
+Tabla --> Usuario: Confirmar creación
+@enduml
+
+// Consultar registros
+@startuml
+title Consultar registros
+
+actor Usuario
+participant "Componente de tabla" as Tabla
+participant "Componente de datos" as Datos
+
+Usuario -> Tabla: Solicitar registros
+Tabla -> Datos: Consultar registros y valores
+Datos --> Tabla: Devolver registros
+Tabla --> Usuario: Mostrar registros
+@enduml
+
+// Modificar registro
+@startuml
+title Modificar registro
+
+actor Usuario
+participant "Componente de tabla" as Tabla
+participant "Componente de datos" as Datos
+
+Usuario -> Tabla: Solicitar modificación de registro
+Tabla -> Datos: Consultar registro
+Datos --> Tabla: Devolver registro
+Tabla -> Tabla: Validar y modificar registro
+Tabla -> Datos: Guardar cambios del agregado
+Datos --> Tabla: Confirmar guardado
+Tabla --> Usuario: Confirmar modificación
+@enduml
+
+// Eliminar registros
+@startuml
+title Eliminar registros
+
+actor Usuario
+participant "Componente de tabla" as Tabla
+participant "Componente de datos" as Datos
+
+Usuario -> Tabla: Solicitar eliminación de registros
+Tabla -> Datos: Consultar agregado
+Datos --> Tabla: Devolver agregado
+Tabla -> Tabla: Eliminar registros del agregado
+Tabla -> Datos: Guardar cambios del agregado
+Datos --> Tabla: Confirmar guardado
+Tabla --> Usuario: Confirmar eliminación
+@enduml

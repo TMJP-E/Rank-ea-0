@@ -20,9 +20,9 @@ import java.util.UUID;
  * @param defaultValue the default value assigned when the property is omitted
  */
 public record PropertyDescriptorResponse(
-                UUID id,
-                String name,
-                ValueType valueType,
-                boolean required,
-                Object defaultValue) {
+        UUID id,
+        String name,
+        ValueType valueType,
+        boolean required,
+        Object defaultValue) {
 }
