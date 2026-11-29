@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rank-ea | Table-List</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <main class="pagina">
+        <!-- Top bar -->
+        <header class="barra-superior">
+            <h1 class="titulo-tabla">Rank-ea — Table-List</h1>
+
+            <div class="controles-derecha">
+                <input type="text" id="buscador" class="input-busqueda" placeholder="Buscar elemento..." />
+
+                <!-- Properties dropdown menu trigger -->
+                <div class="menu-contenedor">
+                    <button id="btnMenu" class="btn-menu" title="Opciones de propiedades">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div id="menuDesplegable" class="menu-desplegable oculto">
+                        <button onclick="abrirModalAgregarPropiedad()">＋ Agregar propiedad</button>
+                        <button id="opcionEditarProp" onclick="abrirModalEditarPropiedad()">✎ Editar propiedad</button>
+                        <button id="opcionEliminarProp" onclick="abrirModalEliminarPropiedad()">🗑 Eliminar
+                            propiedad</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main table container and bottom-left create row button -->
+        <section class="zona-tabla">
+            <div class="tabla-scroll">
+                <table id="tablaRankea">
+                    <thead id="tablaHead"></thead>
+                    <tbody id="tablaBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Add new tuple button -->
+            <div class="fila-agregar">
+                <button id="btnAgregarFila" class="btn-mas-fila" title="Agregar nuevo elemento">
+                    ＋
+                </button>
+                <span class="texto-ayuda-agregar">Haz clic en ＋ para agregar un elemento (o clic en cualquier celda para
+                    editar)</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal 1: Create or update a property descriptor -->
+    <div id="modalPropiedad" class="modal-fondo oculto">
+        <div class="tarjeta-figma">
+            <div class="tarjeta-header">
+                <h2 id="tituloModalProp">Agregar propiedad</h2>
+                <button class="btn-cerrar" onclick="cerrarModal('modalPropiedad')">✕</button>
+            </div>
+
+            <form id="formPropiedad" novalidate>
+                <!-- Property selector (visible only in edit mode) -->
+                <div id="bloqueSelectorProp" class="fila-campo oculto">
+                    <label for="selectPropEditar">Propiedad</label>
+                    <div class="control-campo">
+                        <select id="selectPropEditar"></select>
+                    </div>
+                </div>
+
+                <div class="fila-campo">
+                    <label for="inputNombreProp">Nombre</label>
+                    <div class="control-campo">
+                        <input type="text" id="inputNombreProp" placeholder="Ej. Descripción" />
+                        <span id="errorNombreProp" class="error-inline oculto"></span>
+                    </div>
+                </div>
+
+                <div class="fila-campo">
+                    <label for="selectTipoProp">Tipo</label>
+                    <div class="control-campo">
+                        <select id="selectTipoProp">
+                            <option value="text">Texto</option>
+                            <option value="number">Número</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="fila-campo">
+                    <label for="checkRequeridaProp">¿Obligatoria?</label>
+                    <div class="control-campo">
+                        <input type="checkbox" id="checkRequeridaProp" class="check-figma" />
+                    </div>
+                </div>
+
+                <div class="fila-campo">
+                    <label for="inputDefaultProp">Por defecto*</label>
+                    <div class="control-campo">
+                        <input type="text" id="inputDefaultProp" placeholder="Valor inicial" />
+                        <span id="errorDefaultProp" class="error-inline oculto"></span>
+                    </div>
+                </div>
+
+                <div class="acciones-modal">
+                    <button type="button" class="btn-gris" onclick="cerrarModal('modalPropiedad')">Cancelar</button>
+                    <button type="submit" class="btn-azul" id="btnGuardarProp">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Select a property descriptor to delete -->
+    <div id="modalEliminarProp" class="modal-fondo oculto">
+        <div class="tarjeta-figma">
+            <div class="tarjeta-header">
+                <h2>Eliminar propiedad</h2>
+                <button class="btn-cerrar" onclick="cerrarModal('modalEliminarProp')">✕</button>
+            </div>
+
+            <div class="fila-campo">
+                <label for="selectPropEliminar">Propiedad</label>
+                <div class="control-campo">
+                    <select id="selectPropEliminar"></select>
+                </div>
+            </div>
+
+            <div class="acciones-modal">
+                <button type="button" class="btn-gris" onclick="cerrarModal('modalEliminarProp')">Cancelar</button>
+                <button type="button" class="btn-rojo" onclick="confirmarEliminarPropiedad()">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Deletion confirmation dialog -->
+    <div id="modalConfirmarEliminar" class="modal-fondo oculto">
+        <div class="tarjeta-eliminar">
+            <button class="btn-cerrar btn-cerrar-esquina" onclick="cerrarModal('modalConfirmarEliminar')">✕</button>
+            <h2 id="textoPreguntaEliminar" class="titulo-rojo">
+                ¿Seguro que quieres eliminar este elemento?
+            </h2>
+            <p class="subtexto-eliminar">
+                Esta acción eliminará el contenido seleccionado de la tabla.
+            </p>
+            <button type="button" id="btnEjecutarEliminar" class="btn-rojo-grande">
+                Eliminar
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating rank selector (0-9)) -->
+    <div id="selectorRankFlotante" class="selector-rank oculto"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

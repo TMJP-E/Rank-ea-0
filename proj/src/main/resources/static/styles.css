@@ -1,0 +1,518 @@
+/* Global reset and base typography */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #111827;
+    padding: 36px 24px;
+}
+
+.pagina {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Top header bar */
+.barra-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+    padding-left: 34px;
+    /* Aligned with the left border of the table */
+}
+
+.titulo-tabla {
+    font-size: 22px;
+    font-weight: 500;
+    color: #111827;
+}
+
+.controles-derecha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-busqueda {
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    width: 190px;
+    outline: none;
+}
+
+.input-busqueda:focus {
+    border-color: #0099ff;
+}
+
+/* Hamburger menu button and dropdown */
+.menu-contenedor {
+    position: relative;
+}
+
+.btn-menu {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px dashed #6b7280;
+    background: #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.btn-menu:hover {
+    background: #d1d5db;
+}
+
+.btn-menu span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: #374151;
+    border-radius: 2px;
+}
+
+.menu-desplegable {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    width: 210px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    padding: 6px 0;
+    z-index: 50;
+}
+
+.menu-desplegable button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 9px 14px;
+    font-size: 14px;
+    color: #111827;
+    cursor: pointer;
+}
+
+.menu-desplegable button:hover:not(:disabled) {
+    background: #e5e7eb;
+}
+
+.menu-desplegable button:disabled {
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* Main table layout */
+.zona-tabla {
+    padding-left: 34px;
+    position: relative;
+}
+
+.tabla-scroll {
+    overflow-x: auto;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead th {
+    background-color: #0099ff;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-right: 1px solid rgba(255, 255, 255, 0.45);
+    user-select: none;
+    white-space: nowrap;
+}
+
+thead th:last-child {
+    border-right: none;
+}
+
+thead th.ordenable {
+    cursor: pointer;
+}
+
+thead th.ordenable:hover {
+    background-color: #0088e6;
+}
+
+tbody tr {
+    background-color: #f3f4f6;
+    border-bottom: 1px solid #e5e7eb;
+    transition: background-color 0.12s;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+/* Highlighted state for selected rows */
+tbody tr.fila-seleccionada {
+    background-color: #8fd3fe;
+}
+
+tbody td {
+    padding: 10px 12px;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.col-check {
+    width: 40px;
+    text-align: center;
+}
+
+.col-rank {
+    width: 68px;
+    text-align: center;
+}
+
+.col-borrar {
+    width: 44px;
+    text-align: center;
+}
+
+/* Selection checkbox */
+.check-figma {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+    accent-color: #0099ff;
+    vertical-align: middle;
+}
+
+/* Bulk delete button in table header */
+.btn-basura-header {
+    background: transparent;
+    border: 1px solid #111827;
+    border-radius: 4px;
+    padding: 2px 5px;
+    font-size: 14px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.btn-basura-header:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.btn-basura-header:not(:disabled):hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* Inline editable cells and validation messages */
+.celda-editable {
+    cursor: text;
+    min-width: 110px;
+}
+
+.celda-editable:hover {
+    background-color: rgba(0, 153, 255, 0.08);
+}
+
+.input-inline {
+    width: 100%;
+    padding: 5px 8px;
+    border: 1px solid #9ca3af;
+    border-radius: 5px;
+    font-size: 13px;
+    background: #ffffff;
+    outline: none;
+}
+
+.input-inline:focus {
+    border-color: #0099ff;
+}
+
+.error-inline {
+    display: block;
+    color: #dc2626;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* Rank badge (0-9) */
+.badge-rank {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.1s;
+}
+
+.badge-rank:hover {
+    transform: scale(1.1);
+}
+
+/* Floating vertical rank selector */
+.selector-rank {
+    position: absolute;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    z-index: 80;
+}
+
+/* Row delete button */
+.btn-x-fila {
+    background: transparent;
+    border: none;
+    color: #111827;
+    font-size: 15px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-x-fila:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+/* Emphasize delete button when row is selected */
+tr.fila-seleccionada .btn-x-fila {
+    background: #ff1e00;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+tr.fila-seleccionada .btn-x-fila:hover {
+    background: #dc2626;
+}
+
+/* Bottom-left create row button */
+.fila-agregar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    margin-left: -34px;
+}
+
+.btn-mas-fila {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: #9ca3af;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-mas-fila:hover {
+    color: #0099ff;
+    background: #f3f4f6;
+}
+
+.texto-ayuda-agregar {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.fila-vacia {
+    text-align: center;
+    color: #6b7280;
+    padding: 20px;
+}
+
+/* Modal overlays and cards */
+.modal-fondo {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 100;
+}
+
+.tarjeta-figma {
+    background: #f3f4f6;
+    width: 100%;
+    max-width: 390px;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+.tarjeta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.tarjeta-header h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.fila-campo {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid #d1d5db;
+}
+
+.fila-campo label {
+    width: 105px;
+    font-size: 14px;
+    padding-top: 5px;
+    flex-shrink: 0;
+}
+
+.control-campo {
+    flex: 1;
+}
+
+.control-campo input[type="text"],
+.control-campo input[type="number"],
+.control-campo select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #ffffff;
+    font-size: 14px;
+}
+
+.acciones-modal {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+/* Action buttons */
+.btn-azul {
+    background: #0099ff;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-gris {
+    background: #e5e7eb;
+    color: #111827;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-rojo {
+    background: #ff2600;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Deletion confirmation dialog */
+.tarjeta-eliminar {
+    background: #f3f4f6;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 20px;
+    padding: 32px 26px 26px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.btn-cerrar {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    color: #4b5563;
+    cursor: pointer;
+}
+
+.btn-cerrar-esquina {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+}
+
+.titulo-rojo {
+    color: #ff2600;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.subtexto-eliminar {
+    color: #1f2937;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.btn-rojo-grande {
+    background: #ff2600;
+    color: #ffffff;
+    border: none;
+    padding: 9px 26px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-rojo-grande:hover {
+    background: #dc2626;
+}
+
+/* Visibility utility */
+.oculto {
+    display: none;
+}
